@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Big Four Markets</title>
+<title>Big Five Markets</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; background: #fff; color: #111; font-size: 14px; }
   @media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #eee; } }
@@ -27,7 +27,7 @@
   .large { background: #dbeafe; color: #1e40af; }
   .small { background: #f3f4f6; color: #374151; }
   .canadian { background: #dcfce7; color: #166534; }
-  @media (prefers-color-scheme: dark) { .large { background: #1e3a8a; color: #93c5fd; } .small { background: #374151; color: #d1d5db; } .canadian { background: #14532d; color: #86efac; } }
+  @media (prefers-color-scheme: dark) { .large{background:#1e3a8a;color:#93c5fd} .small{background:#374151;color:#d1d5db} .canadian{background:#14532d;color:#86efac} }
   .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
   .pill { font-size: 11px; padding: 2px 7px; border-radius: 20px; border: 1px solid #e0e0e0; white-space: nowrap; display: inline-block; }
   @media (prefers-color-scheme: dark) { .pill { border-color: #444; } }
@@ -37,11 +37,13 @@
   .champ-mlb  { background: #d1fae5; color: #065f46; }
   .champ-nba  { background: #ede9fe; color: #4c1d95; }
   .champ-nhl  { background: #dbeafe; color: #1e3a8a; }
+  .champ-mls  { background: #fce7f3; color: #9d174d; }
   @media (prefers-color-scheme: dark) {
-    .champ-nfl { background: #78350f; color: #fde68a; }
-    .champ-mlb { background: #064e3b; color: #6ee7b7; }
-    .champ-nba { background: #4c1d95; color: #ddd6fe; }
-    .champ-nhl { background: #1e3a8a; color: #bfdbfe; }
+    .champ-nfl{background:#78350f;color:#fde68a}
+    .champ-mlb{background:#064e3b;color:#6ee7b7}
+    .champ-nba{background:#4c1d95;color:#ddd6fe}
+    .champ-nhl{background:#1e3a8a;color:#bfdbfe}
+    .champ-mls{background:#831843;color:#fbcfe8}
   }
   .bar-wrap { display: inline-block; width: 60px; height: 5px; background: #eee; border-radius: 3px; vertical-align: middle; margin-left: 6px; }
   @media (prefers-color-scheme: dark) { .bar-wrap { background: #333; } }
@@ -77,35 +79,39 @@
 <tbody id="tbody"></tbody>
 </table>
 <p class="note">
-  Median DMA rank across 42 US markets = 22.5 → Large = DMA #1–22, Small = #23+. Canadian markets listed separately.<br>
-  Champions column covers NFL Super Bowls, MLB World Series, NBA Finals, and NHL Stanley Cup, 2000–2024.<br>
+  Median DMA rank across all US markets with Big Four/MLS franchises = 22.5 → Large = DMA #1–22, Small = #23+.<br>
+  Champions: NFL Super Bowl, MLB World Series, NBA Finals, NHL Stanley Cup, MLS Cup — 2000–2025.<br>
   <span class="dot" style="background:#D85A30"></span>NFL &nbsp;
   <span class="dot" style="background:#1D9E75"></span>MLB &nbsp;
   <span class="dot" style="background:#7F77DD"></span>NBA &nbsp;
-  <span class="dot" style="background:#378ADD"></span>NHL
+  <span class="dot" style="background:#378ADD"></span>NHL &nbsp;
+  <span class="dot" style="background:#D4538E"></span>MLS
 </p>
 
 <script>
-const LC = { NFL:'#D85A30', MLB:'#1D9E75', NBA:'#7F77DD', NHL:'#378ADD' };
+const LC = { NFL:'#D85A30', MLB:'#1D9E75', NBA:'#7F77DD', NHL:'#378ADD', MLS:'#D4538E' };
 
 const markets = [
   { market:"New York", dma:1, teams:[
       {n:"Giants",lg:"NFL"},{n:"Jets",lg:"NFL"},
       {n:"Yankees",lg:"MLB"},{n:"Mets",lg:"MLB"},
       {n:"Knicks",lg:"NBA"},{n:"Nets",lg:"NBA"},
-      {n:"Rangers",lg:"NHL"},{n:"Islanders",lg:"NHL"},{n:"Devils",lg:"NHL"}
+      {n:"Rangers",lg:"NHL"},{n:"Islanders",lg:"NHL"},{n:"Devils",lg:"NHL"},
+      {n:"NYCFC",lg:"MLS"},{n:"NY Red Bulls",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Giants",years:[2007,2011]},
       {lg:"MLB",label:"Yankees",years:[2000,2009]},
       {lg:"NHL",label:"Devils",years:[2000,2003]},
+      {lg:"MLS",label:"NYCFC",years:[2021]},
     ]
   },
   { market:"Los Angeles", dma:2, teams:[
       {n:"Rams",lg:"NFL"},{n:"Chargers",lg:"NFL"},
       {n:"Dodgers",lg:"MLB"},{n:"Angels",lg:"MLB"},
       {n:"Lakers",lg:"NBA"},{n:"Clippers",lg:"NBA"},
-      {n:"Kings",lg:"NHL"},{n:"Ducks",lg:"NHL"}
+      {n:"Kings",lg:"NHL"},{n:"Ducks",lg:"NHL"},
+      {n:"LA Galaxy",lg:"MLS"},{n:"LAFC",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Rams",years:[2021]},
@@ -114,13 +120,16 @@ const markets = [
       {lg:"NBA",label:"Lakers",years:[2000,2001,2002,2009,2010,2020]},
       {lg:"NHL",label:"Kings",years:[2012,2014]},
       {lg:"NHL",label:"Ducks",years:[2007]},
+      {lg:"MLS",label:"LA Galaxy",years:[2002,2005,2011,2012,2014,2024]},
+      {lg:"MLS",label:"LAFC",years:[2022]},
     ]
   },
   { market:"Chicago", dma:3, teams:[
       {n:"Bears",lg:"NFL"},
       {n:"Cubs",lg:"MLB"},{n:"White Sox",lg:"MLB"},
       {n:"Bulls",lg:"NBA"},
-      {n:"Blackhawks",lg:"NHL"}
+      {n:"Blackhawks",lg:"NHL"},
+      {n:"Chicago Fire",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Cubs",years:[2016]},
@@ -132,7 +141,8 @@ const markets = [
       {n:"Eagles",lg:"NFL"},
       {n:"Phillies",lg:"MLB"},
       {n:"76ers",lg:"NBA"},
-      {n:"Flyers",lg:"NHL"}
+      {n:"Flyers",lg:"NHL"},
+      {n:"Philadelphia Union",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Eagles",years:[2017,2024]},
@@ -143,7 +153,8 @@ const markets = [
       {n:"Cowboys",lg:"NFL"},
       {n:"Rangers",lg:"MLB"},
       {n:"Mavericks",lg:"NBA"},
-      {n:"Stars",lg:"NHL"}
+      {n:"Stars",lg:"NHL"},
+      {n:"FC Dallas",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Rangers",years:[2023]},
@@ -154,18 +165,21 @@ const markets = [
       {n:"49ers",lg:"NFL"},
       {n:"Giants",lg:"MLB"},
       {n:"Warriors",lg:"NBA"},
-      {n:"Sharks",lg:"NHL"}
+      {n:"Sharks",lg:"NHL"},
+      {n:"San Jose Earthquakes",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Giants",years:[2010,2012,2014]},
       {lg:"NBA",label:"Warriors",years:[2015,2017,2018,2022]},
+      {lg:"MLS",label:"San Jose Earthquakes",years:[2001,2003]},
     ]
   },
   { market:"Boston", dma:7, teams:[
       {n:"Patriots",lg:"NFL"},
       {n:"Red Sox",lg:"MLB"},
       {n:"Celtics",lg:"NBA"},
-      {n:"Bruins",lg:"NHL"}
+      {n:"Bruins",lg:"NHL"},
+      {n:"New England Revolution",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Patriots",years:[2001,2003,2004,2014,2016,2018]},
@@ -178,29 +192,35 @@ const markets = [
       {n:"Commanders",lg:"NFL"},
       {n:"Nationals",lg:"MLB"},
       {n:"Wizards",lg:"NBA"},
-      {n:"Capitals",lg:"NHL"}
+      {n:"Capitals",lg:"NHL"},
+      {n:"DC United",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Nationals",years:[2019]},
       {lg:"NHL",label:"Capitals",years:[2018]},
+      {lg:"MLS",label:"DC United",years:[2004]},
     ]
   },
   { market:"Houston", dma:9, teams:[
       {n:"Texans",lg:"NFL"},
       {n:"Astros",lg:"MLB"},
-      {n:"Rockets",lg:"NBA"}
+      {n:"Rockets",lg:"NBA"},
+      {n:"Houston Dynamo",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Astros",years:[2017,2022]},
+      {lg:"MLS",label:"Houston Dynamo",years:[2006,2007]},
     ]
   },
   { market:"Atlanta", dma:10, teams:[
       {n:"Falcons",lg:"NFL"},
       {n:"Braves",lg:"MLB"},
-      {n:"Hawks",lg:"NBA"}
+      {n:"Hawks",lg:"NBA"},
+      {n:"Atlanta United",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Braves",years:[2021]},
+      {lg:"MLS",label:"Atlanta United",years:[2018]},
     ]
   },
   { market:"Tampa", dma:11, teams:[
@@ -226,12 +246,14 @@ const markets = [
       {n:"Dolphins",lg:"NFL"},
       {n:"Marlins",lg:"MLB"},
       {n:"Heat",lg:"NBA"},
-      {n:"Panthers",lg:"NHL"}
+      {n:"Panthers",lg:"NHL"},
+      {n:"Inter Miami",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Marlins",years:[2003]},
       {lg:"NBA",label:"Heat",years:[2006,2012,2013]},
       {lg:"NHL",label:"Panthers",years:[2024]},
+      {lg:"MLS",label:"Inter Miami",years:[2025]},
     ]
   },
   { market:"Detroit", dma:13, teams:[
@@ -248,17 +270,20 @@ const markets = [
   { market:"Seattle", dma:14, teams:[
       {n:"Seahawks",lg:"NFL"},
       {n:"Mariners",lg:"MLB"},
-      {n:"Kraken",lg:"NHL"}
+      {n:"Kraken",lg:"NHL"},
+      {n:"Seattle Sounders",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Seahawks",years:[2013]},
+      {lg:"MLS",label:"Seattle Sounders",years:[2016,2019]},
     ]
   },
   { market:"Minneapolis", dma:15, teams:[
       {n:"Vikings",lg:"NFL"},
       {n:"Twins",lg:"MLB"},
       {n:"Timberwolves",lg:"NBA"},
-      {n:"Wild",lg:"NHL"}
+      {n:"Wild",lg:"NHL"},
+      {n:"Minnesota United",lg:"MLS"}
     ],
     champs:[]
   },
@@ -266,12 +291,14 @@ const markets = [
       {n:"Broncos",lg:"NFL"},
       {n:"Rockies",lg:"MLB"},
       {n:"Nuggets",lg:"NBA"},
-      {n:"Avalanche",lg:"NHL"}
+      {n:"Avalanche",lg:"NHL"},
+      {n:"Colorado Rapids",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Broncos",years:[2015]},
       {lg:"NBA",label:"Nuggets",years:[2023]},
       {lg:"NHL",label:"Avalanche",years:[2001,2021,2022]},
+      {lg:"MLS",label:"Colorado Rapids",years:[2010]},
     ]
   },
   { market:"Cleveland", dma:19, teams:[
@@ -285,13 +312,15 @@ const markets = [
   },
   { market:"Sacramento", dma:20, teams:[
       {n:"Athletics",lg:"MLB"},
-      {n:"Kings",lg:"NBA"}
+      {n:"Kings",lg:"NBA"},
+      {n:"Republic FC",lg:"MLS"}
     ],
     champs:[]
   },
   { market:"St. Louis", dma:21, teams:[
       {n:"Cardinals",lg:"MLB"},
-      {n:"Blues",lg:"NHL"}
+      {n:"Blues",lg:"NHL"},
+      {n:"St. Louis City SC",lg:"MLS"}
     ],
     champs:[
       {lg:"MLB",label:"Cardinals",years:[2006,2011]},
@@ -299,7 +328,8 @@ const markets = [
     ]
   },
   { market:"Orlando", dma:22, teams:[
-      {n:"Magic",lg:"NBA"}
+      {n:"Magic",lg:"NBA"},
+      {n:"Orlando City",lg:"MLS"}
     ],
     champs:[]
   },
@@ -314,20 +344,25 @@ const markets = [
     ]
   },
   { market:"Raleigh", dma:24, teams:[
-      {n:"Hurricanes",lg:"NHL"}
+      {n:"Hurricanes",lg:"NHL"},
+      {n:"North Carolina FC",lg:"MLS"}
     ],
     champs:[
       {lg:"NHL",label:"Hurricanes",years:[2006]},
     ]
   },
   { market:"Portland", dma:24, teams:[
-      {n:"Trail Blazers",lg:"NBA"}
+      {n:"Trail Blazers",lg:"NBA"},
+      {n:"Portland Timbers",lg:"MLS"}
     ],
-    champs:[]
+    champs:[
+      {lg:"MLS",label:"Portland Timbers",years:[2015]},
+    ]
   },
   { market:"Charlotte", dma:25, teams:[
       {n:"Panthers",lg:"NFL"},
-      {n:"Hornets",lg:"NBA"}
+      {n:"Hornets",lg:"NBA"},
+      {n:"Charlotte FC",lg:"MLS"}
     ],
     champs:[]
   },
@@ -348,38 +383,50 @@ const markets = [
     ]
   },
   { market:"San Diego", dma:28, teams:[
-      {n:"Padres",lg:"MLB"}
+      {n:"Padres",lg:"MLB"},
+      {n:"San Diego FC",lg:"MLS"}
     ],
     champs:[]
   },
   { market:"Nashville", dma:29, teams:[
       {n:"Titans",lg:"NFL"},
-      {n:"Predators",lg:"NHL"}
+      {n:"Predators",lg:"NHL"},
+      {n:"Nashville SC",lg:"MLS"}
     ],
     champs:[]
   },
   { market:"Salt Lake City", dma:31, teams:[
-      {n:"Jazz",lg:"NBA"}
+      {n:"Jazz",lg:"NBA"},
+      {n:"Mammoth",lg:"NHL"},
+      {n:"Real Salt Lake",lg:"MLS"}
     ],
-    champs:[]
+    champs:[
+      {lg:"MLS",label:"Real Salt Lake",years:[2009]},
+    ]
   },
   { market:"Columbus", dma:33, teams:[
-      {n:"Blue Jackets",lg:"NHL"}
+      {n:"Blue Jackets",lg:"NHL"},
+      {n:"Columbus Crew",lg:"MLS"}
     ],
-    champs:[]
+    champs:[
+      {lg:"MLS",label:"Columbus Crew",years:[2008,2020,2023]},
+    ]
   },
   { market:"Kansas City", dma:34, teams:[
       {n:"Chiefs",lg:"NFL"},
-      {n:"Royals",lg:"MLB"}
+      {n:"Royals",lg:"MLB"},
+      {n:"Sporting KC",lg:"MLS"}
     ],
     champs:[
       {lg:"NFL",label:"Chiefs",years:[2019,2022,2023]},
       {lg:"MLB",label:"Royals",years:[2015]},
+      {lg:"MLS",label:"Sporting KC",years:[2000,2013]},
     ]
   },
   { market:"Cincinnati", dma:35, teams:[
       {n:"Bengals",lg:"NFL"},
-      {n:"Reds",lg:"MLB"}
+      {n:"Reds",lg:"MLB"},
+      {n:"FC Cincinnati",lg:"MLS"}
     ],
     champs:[]
   },
@@ -405,6 +452,11 @@ const markets = [
     champs:[
       {lg:"NHL",label:"Golden Knights",years:[2023]},
     ]
+  },
+  { market:"Austin", dma:42, teams:[
+      {n:"Austin FC",lg:"MLS"}
+    ],
+    champs:[]
   },
   { market:"Oklahoma City", dma:45, teams:[
       {n:"Thunder",lg:"NBA"}
@@ -443,14 +495,15 @@ const markets = [
     ]
   },
   { market:"Toronto", dma:null, canadian:true, teams:[
-      {n:"Blue Jays",lg:"MLB"},{n:"Raptors",lg:"NBA"},{n:"Maple Leafs",lg:"NHL"}
+      {n:"Blue Jays",lg:"MLB"},{n:"Raptors",lg:"NBA"},{n:"Maple Leafs",lg:"NHL"},{n:"Toronto FC",lg:"MLS"}
     ],
     champs:[
       {lg:"NBA",label:"Raptors",years:[2019]},
+      {lg:"MLS",label:"Toronto FC",years:[2017]},
     ]
   },
-  { market:"Montreal", dma:null, canadian:true, teams:[{n:"Canadiens",lg:"NHL"}], champs:[] },
-  { market:"Vancouver", dma:null, canadian:true, teams:[{n:"Canucks",lg:"NHL"}], champs:[] },
+  { market:"Vancouver", dma:null, canadian:true, teams:[{n:"Canucks",lg:"NHL"},{n:"Vancouver Whitecaps",lg:"MLS"}], champs:[] },
+  { market:"Montreal", dma:null, canadian:true, teams:[{n:"Canadiens",lg:"NHL"},{n:"CF Montréal",lg:"MLS"}], champs:[] },
   { market:"Ottawa", dma:null, canadian:true, teams:[{n:"Senators",lg:"NHL"}], champs:[] },
   { market:"Calgary", dma:null, canadian:true, teams:[{n:"Flames",lg:"NHL"}], champs:[] },
   { market:"Edmonton", dma:null, canadian:true, teams:[{n:"Oilers",lg:"NHL"}], champs:[] },
@@ -497,41 +550,24 @@ function render() {
     <div class="card"><p class="card-label">Markets shown</p><p class="card-val">${filtered.length}</p></div>
     <div class="card"><p class="card-label">Large / Small</p><p class="card-val">${large} / ${small}</p></div>
     <div class="card"><p class="card-label">Markets with a title</p><p class="card-val">${marketsWithChamp}</p></div>
-    <div class="card"><p class="card-label">Total titles (2000–24)</p><p class="card-val">${totalTitles}</p></div>
+    <div class="card"><p class="card-label">Total titles (2000–25)</p><p class="card-val">${totalTitles}</p></div>
   `;
 
   document.getElementById('tbody').innerHTML = filtered.map((m, i) => {
-    const sizeBadge = m.size === 'Large'
-      ? `<span class="badge large">Large</span>`
-      : m.size === 'Small'
-      ? `<span class="badge small">Small</span>`
+    const sizeBadge = m.size === 'Large' ? `<span class="badge large">Large</span>`
+      : m.size === 'Small' ? `<span class="badge small">Small</span>`
       : `<span class="badge canadian">Canadian</span>`;
-
-    const pct = m.dma ? Math.round((1 - (m.dma-1)/70)*100) : 0;
-    const dmaCell = m.canadian
-      ? `<span style="color:#bbb">—</span>`
+    const pct = m.dma ? Math.round((1-(m.dma-1)/70)*100) : 0;
+    const dmaCell = m.canadian ? `<span style="color:#bbb">—</span>`
       : `<span style="color:#888">#${m.dma}</span><span class="bar-wrap"><span class="bar-fill" style="width:${pct}%"></span></span>`;
-
     const teamPills = m.teams.map(t =>
       `<span class="pill"><span class="dot" style="background:${LC[t.lg]}"></span>${t.n}</span>`
     ).join('');
-
-    let champCell;
-    if (m.champs.length === 0) {
-      champCell = `<span class="none">—</span>`;
-    } else {
-      champCell = m.champs.map(c => {
-        const cls = 'champ-' + c.lg.toLowerCase();
-        return c.years.map(y =>
-          `<span class="champ-pill ${cls}">${c.label} ${y}</span>`
-        ).join('');
-      }).join('');
-    }
-
-    const titleBadge = m.totalTitles > 0
-      ? `<span class="champ-count">${m.totalTitles}</span>`
-      : '';
-
+    const champCell = m.champs.length === 0 ? `<span class="none">—</span>`
+      : m.champs.map(c => c.years.map(y =>
+          `<span class="champ-pill champ-${c.lg.toLowerCase()}">${c.label} ${y}</span>`
+        ).join('')).join('');
+    const titleBadge = m.totalTitles > 0 ? `<span class="champ-count">${m.totalTitles}</span>` : '';
     return `<tr>
       <td style="color:#aaa;font-size:11px">${i+1}</td>
       <td style="font-weight:500">${m.market}${titleBadge}</td>
